@@ -1,1 +1,29 @@
-CSE233 - Operating System - Assignment 2 (Lab 5) Answers
+
+CSE233 - Assignment 2 (Lab 5) Answers
+
+1. CODE EXAMPLES
+
+Ex1 - process_creation.c
+fork() creates a child process that is a copy of the parent. It returns 0 in the child, the child's PID in the parent, and a negative value on failure. The program prints a different message (with getpid()) in each process.
+
+Ex2 - sleep 300 &
+Runs sleep in the background. jobs lists the background jobs.
+
+Ex3 - ps aux | grep sleep, kill <PID>
+ps finds the PID, kill sends SIGTERM to terminate the process, and ps again confirms it is gone.
+
+Ex4 - kill -STOP / kill -CONT <PID>
+SIGSTOP pauses the process, SIGCONT resumes it.
+
+Ex5 - file1.c + file2.c
+file1.c defines hello(); file2.c calls it. The linker connects the call to the definition and creates one executable. Compiling file2.c alone gives "undefined reference to hello".
+
+Ex6 - simple_program.c
+ldd shows the shared libraries loaded at run time: linux-vdso.so.1, libc.so.6, and ld-linux-x86-64.so.2 (the dynamic loader).
+
+2. JOB OF THE LINKER
+It combines object files and libraries into one executable. It resolves symbols (matches function calls to their definitions), assigns final addresses (relocation), and reports errors like "undefined reference".
+
+3. JOB OF THE LOADER
+It loads the executable from disk into memory, loads the required shared libraries, sets up the stack and heap, and starts execution at the program's entry point.
+EOF
